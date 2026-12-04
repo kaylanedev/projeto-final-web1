@@ -15,8 +15,8 @@ O projeto foi construído utilizando exclusivamente **HTML**, **CSS** e **JavaSc
 
 | Integrante | Usuário do GitHub | Responsabilidades Principais |
 | :--- | :--- | :--- |
-| **kaylane rebeca** | `kaylanedev` |Gestão do repositório, estrutura HTML semântica, lógica em JavaScript e testes. |
-| **Samira gomes** | `samiragomes103` |  Planejamento (DRI),  elaboração de Wireframes, estilização CSS (Flexbox) e validação/testes |
+| **kaylane rebeca** | `kaylanedev` |Planejamento, documentação, estrutura HTML e lógica JavaScript |
+| **Samira gomes** | `samiragomes103` |Estilização CSS (Flexbox), lógica JavaScript e relatório de testes |
 
 ---
 
