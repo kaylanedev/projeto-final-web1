@@ -50,7 +50,7 @@ Na interface, o usuário poderá clicar nas poltronas disponíveis para selecion
 | :--- | :--- |
 | **Quantos lugares haverá no mapa?** | 40 lugares no total, divididos em 5 fileiras (A a E) com 8 assentos cada. |
 | **Como serão identificados?** | Por código alfanumérico combinando a letra da fileira e o número da coluna (ex: `A1` até `E8`). |
-| **Como serão organizados?** | Em formato de grade retangular centralizada, utilizando containers Flexbox para alinhar os assentos de cada fileira horizontalmente, com uma representação visual da "TELA" na parte superior. |
+| **Como serão organizados?** | Em um bloco único centralizado com todas as 8 poltronas juntas por fileira, ladeado por dois corredores/escadas de acesso nas extremidades esquerda e direita, estruturados com Flexbox e com a representação da "TELA" no topo. |
 | **Como o usuário identificará os estados dos lugares?** | Através de diferenciação por cores: **Verde** (Disponível ), **Amarelo** (Selecionado) e **Vermelho** (Ocupado). |
 | **Quais informações serão apresentadas na página?** | Título do filme/sessão, legenda dos estados, mapa interativo de assentos, painel de resumo (assentos escolhidos, quantidade, preço unitário e valor total) e botões de ação ("Confirmar Reserva" e "Limpar Seleção"). |
 
@@ -61,4 +61,5 @@ Na interface, o usuário poderá clicar nas poltronas disponíveis para selecion
 | Data | Alteração realizada | Motivo |
 | :--- | :--- | :--- |
 | 04/12/2026 | Criação da versão inicial do DRI. | Definição do escopo, requisitos funcionais/técnicos e regras iniciais do sistema. |
+| 04/12/2026 | ajuste na organização do mapa (bloco único central com corredores nas laterais). | Adequar as funcionalidades e o layout da sala às decisões de interface definidas pela equipe antes da elaboração do wireframe. |
 ```[cite: 3, 6, 7]
