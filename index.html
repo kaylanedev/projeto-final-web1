@@ -1,12 +1,10 @@
-
 <!DOCTYPE html>
 <html lang="pt-br">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Cine Code</title>
-
+    <title>CineCode</title>
     <link rel="stylesheet" href="style.css">
 </head>
 
@@ -14,120 +12,210 @@
 
     <!-- CABEÇALHO -->
     <header>
-        <h1>Cine Code</h1>
+        <h1>CineCode</h1>
         <p>Bem-vindo ao nosso cinema!</p>
     </header>
 
-    <!-- FILMES EM CARTAZ -->
     <main>
 
-        <section class="filmes">
+        <!-- TELA 1: FILMES EM CARTAZ -->
+        <section id="tela-1" class="tela-etapa filmes">
             <h2>Filmes em Cartaz</h2>
 
             <div class="lista-filmes">
-
-                <div class="filme">
+                <article class="filme" data-filme="avatar">
                     <img src="img/avatar.jpg" alt="Avatar">
                     <h3>Avatar</h3>
-                </div>
+                    <button type="button" class="btn-escolher" data-filme="avatar">Escolher</button>
+                </article>
 
-                <div class="filme">
+                <article class="filme" data-filme="encanto">
                     <img src="img/encanto.jpeg" alt="Encanto">
                     <h3>Encanto</h3>
-                </div>
+                    <button type="button" class="btn-escolher" data-filme="encanto">Escolher</button>
+                </article>
 
-                <div class="filme">
-                    <img src="img/jogos.jpg" alt="Jogos">
-                    <h3>Jogos</h3>
-                </div>
-
+                <article class="filme" data-filme="jogos">
+                    <img src="img/jogos.jpg" alt="Jogos Vorazes">
+                    <h3>Jogos Vorazes</h3>
+                    <button type="button" class="btn-escolher" data-filme="jogos">Escolher</button>
+                </article>
             </div>
         </section>
 
-        <!-- MAPA DE POLTRONAS -->
-        <section class="poltronas">
+        <!-- TELA 2: DETALHES DO FILME E HORÁRIOS -->
+        <section id="tela-2" class="tela-etapa detalhes">
+            <button type="button" class="btn-voltar" data-destino="1">Voltar</button>
+            <h2>Detalhes do Filme</h2>
 
-            <h2>Mapa de Poltronas</h2>
+            <div class="detalhes-conteudo">
+                <img id="detalhe-img" src="img/avatar.jpg" alt="Capa do filme selecionado">
 
-            <div class="tela">
-                TELA
+                <div class="detalhes-texto">
+                    <h3 id="detalhe-titulo">Avatar</h3>
+                    <p id="detalhe-info">Gênero: Ação/Ficção | Duração: 162 min</p>
+                    <p id="detalhe-descricao">Quando uma antiga ameaça retorna a Pandora, Jake Sully e Neytiri precisam fugir com seus filhos e buscar abrigo nos oceanos,
+                         onde lutarão pela sobrevivência ao lado de um novo clã. .</p>
+
+                    <div class="horarios-area">
+                        <h4>Horários Disponíveis</h4>
+                        <div class="lista-horarios">
+                            <button type="button" class="btn-horario" data-horario="16:00">16:00</button>
+                            <button type="button" class="btn-horario" data-horario="20:30">20:30</button>
+                        </div>
+                    </div>
+                </div>
             </div>
 
-            <div class="sala">
+            <div class="acoes-rodape-tela">
+                <button type="button" id="btn-confirmar-sessao" class="btn-principal">Confirmar Sessão</button>
+            </div>
+        </section>
 
-                <div class="fileira">
-                    <span>A</span>
-                    <div class="lugar">1</div>
-                    <div class="lugar">2</div>
-                    <div class="lugar">3</div>
-                    <div class="lugar">4</div>
-                    <div class="lugar">5</div>
-                    <div class="lugar">6</div>
-                    <div class="lugar">7</div>
-                    <div class="lugar">8</div>
+        <!-- TELA 3: MAPA DE POLTRONAS -->
+        <section id="tela-3" class="tela-etapa poltronas">
+            <button type="button" class="btn-voltar" data-destino="2">Voltar</button>
+            <h2>Escolha suas Poltronas</h2>
+
+            <div class="tela">TELA</div>
+
+            <div class="layout-sala">
+                <div class="escada">ESCADA</div>
+
+                <div class="sala">
+                    <div class="fileira">
+                        <span>A</span>
+                        <div class="lugar livre" data-assento="A1">1</div>
+                        <div class="lugar livre" data-assento="A2">2</div>
+                        <div class="lugar livre" data-assento="A3">3</div>
+                        <div class="lugar livre" data-assento="A4">4</div>
+                        <div class="lugar livre" data-assento="A5">5</div>
+                        <div class="lugar livre" data-assento="A6">6</div>
+                        <div class="lugar livre" data-assento="A7">7</div>
+                        <div class="lugar livre" data-assento="A8">8</div>
+                        <span>A</span>
+                    </div>
+
+                    <div class="fileira">
+                        <span>B</span>
+                        <div class="lugar livre" data-assento="B1">1</div>
+                        <div class="lugar livre" data-assento="B2">2</div>
+                        <div class="lugar livre" data-assento="B3">3</div>
+                        <div class="lugar livre" data-assento="B4">4</div>
+                        <div class="lugar livre" data-assento="B5">5</div>
+                        <div class="lugar livre" data-assento="B6">6</div>
+                        <div class="lugar livre" data-assento="B7">7</div>
+                        <div class="lugar livre" data-assento="B8">8</div>
+                        <span>B</span>
+                    </div>
+
+                    <div class="fileira">
+                        <span>C</span>
+                        <div class="lugar livre" data-assento="C1">1</div>
+                        <div class="lugar livre" data-assento="C2">2</div>
+                        <div class="lugar livre" data-assento="C3">3</div>
+                        <div class="lugar livre" data-assento="C4">4</div>
+                        <div class="lugar livre" data-assento="C5">5</div>
+                        <div class="lugar livre" data-assento="C6">6</div>
+                        <div class="lugar livre" data-assento="C7">7</div>
+                        <div class="lugar livre" data-assento="C8">8</div>
+                        <span>C</span>
+                    </div>
+
+                    <div class="fileira">
+                        <span>D</span>
+                        <div class="lugar livre" data-assento="D1">1</div>
+                        <div class="lugar livre" data-assento="D2">2</div>
+                        <div class="lugar livre" data-assento="D3">3</div>
+                        <div class="lugar livre" data-assento="D4">4</div>
+                        <div class="lugar livre" data-assento="D5">5</div>
+                        <div class="lugar livre" data-assento="D6">6</div>
+                        <div class="lugar livre" data-assento="D7">7</div>
+                        <div class="lugar livre" data-assento="D8">8</div>
+                        <span>D</span>
+                    </div>
+
+                    <div class="fileira">
+                        <span>E</span>
+                        <div class="lugar livre" data-assento="E1">1</div>
+                        <div class="lugar livre" data-assento="E2">2</div>
+                        <div class="lugar livre" data-assento="E3">3</div>
+                        <div class="lugar livre" data-assento="E4">4</div>
+                        <div class="lugar livre" data-assento="E5">5</div>
+                        <div class="lugar livre" data-assento="E6">6</div>
+                        <div class="lugar livre" data-assento="E7">7</div>
+                        <div class="lugar livre" data-assento="E8">8</div>
+                        <span>E</span>
+                    </div>
                 </div>
 
-                <div class="fileira">
-                    <span>B</span>
-                    <div class="lugar">1</div>
-                    <div class="lugar">2</div>
-                    <div class="lugar">3</div>
-                    <div class="lugar">4</div>
-                    <div class="lugar">5</div>
-                    <div class="lugar">6</div>
-                    <div class="lugar">7</div>
-                    <div class="lugar">8</div>
-                </div>
-
-                <div class="fileira">
-                    <span>C</span>
-                    <div class="lugar">1</div>
-                    <div class="lugar">2</div>
-                    <div class="lugar">3</div>
-                    <div class="lugar">4</div>
-                    <div class="lugar">5</div>
-                    <div class="lugar">6</div>
-                    <div class="lugar">7</div>
-                    <div class="lugar">8</div>
-                </div>
-
-                <div class="fileira">
-                    <span>D</span>
-                    <div class="lugar">1</div>
-                    <div class="lugar">2</div>
-                    <div class="lugar">3</div>
-                    <div class="lugar">4</div>
-                    <div class="lugar">5</div>
-                    <div class="lugar">6</div>
-                    <div class="lugar">7</div>
-                    <div class="lugar">8</div>
-                </div>
-
-                <div class="fileira">
-                    <span>E</span>
-                    <div class="lugar">1</div>
-                    <div class="lugar">2</div>
-                    <div class="lugar">3</div>
-                    <div class="lugar">4</div>
-                    <div class="lugar">5</div>
-                    <div class="lugar">6</div>
-                    <div class="lugar">7</div>
-                    <div class="lugar">8</div>
-                </div>
-
+                <div class="escada">ESCADA</div>
             </div>
 
-            <p>Mapa inicial de lugares do cinema.</p>
+            <!-- LEGENDA (RF08) -->
+            <div class="legenda">
+                <div class="legenda-item"><span class="cor-legenda livre"></span> Livre</div>
+                <div class="legenda-item"><span class="cor-legenda selecionada"></span> Selecionada</div>
+                <div class="legenda-item"><span class="cor-legenda ocupada"></span> Ocupada</div>
+            </div>
 
+            <div class="acoes-rodape-tela">
+                <button type="button" id="btn-confirmar-selecao" class="btn-principal">Confirmar Seleção</button>
+            </div>
+        </section>
+
+        <!-- TELA 4: RESUMO DO PEDIDO E PAGAMENTO -->
+        <section id="tela-4" class="tela-etapa resumo">
+            <button type="button" class="btn-voltar" data-destino="3">Voltar</button>
+            <h2>Resumo do Pedido</h2>
+
+            <div class="dados-resumo">
+                <p><strong>Filme:</strong> <span id="resumo-filme">Avatar</span></p>
+                <p><strong>Sessão:</strong> <span id="resumo-horario">16:00</span></p>
+                <p><strong>Assentos:</strong> <span id="resumo-assentos">Nenhum</span></p>
+                <p><strong>Quantidade:</strong> <span id="resumo-quantidade">0</span></p>
+                <p><strong>Preço Unitário:</strong> R\$ 20,00</p>
+                <p><strong>Valor Total:</strong> <span id="resumo-total">R\$ 0,00</span></p>
+            </div>
+
+            <div class="pagamento-area">
+                <h3>Forma de Pagamento</h3>
+                <label><input type="radio" name="pagamento" value="Pix" checked> Pix</label>
+                <label><input type="radio" name="pagamento" value="Cartão de Crédito"> Cartão de Crédito</label>
+                <label><input type="radio" name="pagamento" value="Dinheiro"> Dinheiro</label>
+            </div>
+
+            <div class="acoes-rodape-tela">
+                <button type="button" id="btn-finalizar-reserva" class="btn-principal">Finalizar Reserva</button>
+            </div>
+        </section>
+
+        <!-- TELA 5: CONFIRMAÇÃO FINAL -->
+        <section id="tela-5" class="tela-etapa confirmacao">
+            <h2>Pagamento confirmado! Aproveite o filme!</h2>
+
+            <div class="dados-resumo">
+                <h3>Resumo do Ingresso</h3>
+                <p><strong>Filme:</strong> <span id="final-filme">Avatar</span></p>
+                <p><strong>Sessão:</strong> <span id="final-horario">16:00</span></p>
+                <p><strong>Assentos:</strong> <span id="final-assentos">-</span></p>
+                <p><strong>Forma de Pagamento:</strong> <span id="final-pagamento">Pix</span></p>
+                <p><strong>Total Pago:</strong> <span id="final-total">R\$ 0,00</span></p>
+            </div>
+
+            <div class="acoes-rodape-tela">
+                <button type="button" id="btn-inicio" class="btn-principal">Voltar para a tela inicial</button>
+            </div>
         </section>
 
     </main>
 
     <!-- RODAPÉ -->
     <footer>
-        <p>&copy; 2026 Cine Code - Todos os direitos reservados.</p>
+        <p>&copy; 2026 CineCode - Todos os direitos reservados.</p>
     </footer>
 
+    <script src="script.js"></script>
 </body>
 
 </html>
