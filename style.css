@@ -7,16 +7,17 @@
 
 body {
     font-family: Arial, sans-serif;
-    background-color: #eeeeee;
-    color: #333333;
+    background-color: #eef2f7;
+    color: #1a2433;
 }
 
 /* CABEÇALHO */
 header {
-    background-color: #555555;
+    background-color: #0f1c30;
     color: white;
     text-align: center;
     padding: 25px;
+    border-bottom: 4px solid #2b589c;
 }
 
 header h1 {
@@ -25,6 +26,7 @@ header h1 {
 
 header p {
     margin-top: 8px;
+    color: #c6d4e8;
 }
 
 /* CONTEÚDO */
@@ -40,12 +42,13 @@ section {
     padding: 25px;
     margin-bottom: 25px;
     border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(15, 28, 48, 0.08);
 }
 
 section h2 {
     text-align: center;
     margin-bottom: 25px;
-    color: #555555;
+    color: #0f1c30;
 }
 
 /* BOTÕES GERAIS */
@@ -55,23 +58,29 @@ button {
     border-radius: 5px;
     padding: 10px 16px;
     font-size: 14px;
+    transition: background-color 0.2s;
 }
 
 .btn-voltar {
-    background-color: #dddddd;
-    color: #333333;
+    background-color: #dce4f0;
+    color: #0f1c30;
+    font-weight: bold;
     margin-bottom: 15px;
 }
 
+.btn-voltar:hover {
+    background-color: #c5d3e8;
+}
+
 .btn-principal {
-    background-color: #555555;
+    background-color: #1d3f72;
     color: white;
     font-weight: bold;
 }
 
 .btn-principal:hover,
 .btn-escolher:hover {
-    background-color: #333333;
+    background-color: #0f1c30;
 }
 
 .acoes-rodape-tela {
@@ -89,7 +98,8 @@ button {
 }
 
 .filme {
-    background-color: #eeeeee;
+    background-color: #f4f7fb;
+    border: 1px solid #d4dfed;
     padding: 15px;
     width: 210px;
     text-align: center;
@@ -97,6 +107,10 @@ button {
     display: flex;
     flex-direction: column;
     gap: 10px;
+}
+
+.filme h3 {
+    color: #0f1c30;
 }
 
 .filme img {
@@ -107,8 +121,9 @@ button {
 }
 
 .btn-escolher {
-    background-color: #555555;
+    background-color: #1d3f72;
     color: white;
+    font-weight: bold;
 }
 
 /* TELA 2: DETALHES DO FILME */
@@ -134,6 +149,10 @@ button {
     gap: 12px;
 }
 
+.detalhes-texto h3 {
+    color: #0f1c30;
+}
+
 .horarios-area {
     margin-top: 10px;
 }
@@ -145,26 +164,30 @@ button {
 }
 
 .btn-horario {
-    background-color: #eeeeee;
-    border: 1px solid #bbbbbb;
+    background-color: #eef2f7;
+    color: #0f1c30;
+    border: 1px solid #9cb1cf;
+    font-weight: bold;
 }
 
 .btn-horario.ativo {
-    background-color: #555555;
+    background-color: #1d3f72;
     color: white;
-    border-color: #555555;
+    border-color: #1d3f72;
 }
 
 /* TELA 3: MAPA DE POLTRONAS */
 .tela {
-    background-color: #cccccc;
-    color: #333333;
+    background-color: #cdd9ea;
+    color: #0f1c30;
+    border-bottom: 3px solid #1d3f72;
     text-align: center;
     padding: 12px;
     width: 70%;
     margin: 10px auto 30px;
     border-radius: 5px;
     font-weight: bold;
+    letter-spacing: 3px;
 }
 
 .layout-sala {
@@ -175,8 +198,8 @@ button {
 }
 
 .escada {
-    background-color: #eeeeee;
-    border: 1px dashed #aaaaaa;
+    background-color: #f4f7fb;
+    border: 1px dashed #8da4c4;
     border-radius: 6px;
     padding: 10px 8px;
     writing-mode: vertical-rl;
@@ -186,7 +209,7 @@ button {
     justify-content: center;
     font-size: 12px;
     font-weight: bold;
-    color: #666666;
+    color: #3a5275;
 }
 
 /* FILEIRAS COM FLEXBOX */
@@ -208,6 +231,7 @@ button {
     font-weight: bold;
     width: 18px;
     text-align: center;
+    color: #0f1c30;
 }
 
 /* LUGARES E ESTADOS (RF01, RF02, RF03, RF08) */
@@ -281,7 +305,8 @@ button {
     display: flex;
     flex-direction: column;
     gap: 10px;
-    background-color: #f8f8f8;
+    background-color: #f4f7fb;
+    border-left: 4px solid #1d3f72;
     padding: 18px;
     border-radius: 6px;
 }
@@ -293,12 +318,17 @@ button {
     gap: 10px;
 }
 
+.pagamento-area h3 {
+    color: #0f1c30;
+}
+
 /* RODAPÉ */
 footer {
-    background-color: #555555;
-    color: white;
+    background-color: #0f1c30;
+    color: #c6d4e8;
     text-align: center;
     padding: 20px;
+    border-top: 4px solid #2b589c;
 }
 
 /* ADAPTAÇÃO PARA CELULAR */
