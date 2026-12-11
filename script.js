@@ -15,11 +15,11 @@ const CATALOGO_FILMES = {
         descricao: "Em uma casa mágica nas montanhas da Colômbia, Mirabel é a única da extraordinária família Madrigal sem poderes, mas acaba se tornando a última esperança quando a magia do lar corre perigo.",
         imagem: "img/encanto.jpeg"
     },
-    jogos: {
-        titulo: "Jogos Vorazes: Amanhecer na Colheita",
-        info: "Gênero: Ação/Ficção | Duração: 142 min",
-        descricao: "Vinte e quatro anos antes de Katniss, o jovem Haymitch Abernathy é arrancado do Distrito 12 para disputar o brutal Segundo Massacre Quaternário — uma edição especial dos Jogos Vorazes com o dobro de tributos na arena, onde ele precisará desafiar as regras da Capital para sobreviver.",
-        imagem: "img/jogos.jpg"
+    odisseia: {
+        titulo: "A Odisseia",
+        info: "Gênero: Épico / Ação / Fantasia | Duração: 173 min",
+        descricao: "Após dez anos lutando na Guerra de Troia, o astuto rei Odisseu inicia uma perigosa jornada de volta para casa. Para reencontrar sua esposa Penélope e seu filho Telêmaco na ilha de Ítaca, ele precisará sobreviver a tempestades implacáveis, criaturas mitológicas e à fúria dos deuses — em uma travessia onde sua inteligência será sua única arma.",
+        imagem: "img/a odisseia.jpg"
     }
 };
 
@@ -38,7 +38,7 @@ const assentosOcupados = {
         "16:00": ["A1", "A2", "E4"],
         "20:30": ["C1", "C2", "C3"]
     },
-    jogos: {
+    odisseia: {
         "16:00": ["D3", "D4", "E7"],
         "20:30": ["A6", "A7", "B5"]
     }
