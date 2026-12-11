@@ -1,7 +1,7 @@
-
+// PREÇO UNITÁRIO DO INGRESSO
 const PRECO_UNITARIO = 20.0;
 
-
+// DADOS DOS FILMES EM CARTAZ
 const CATALOGO_FILMES = {
     avatar: {
         titulo: "Avatar",
@@ -23,12 +23,12 @@ const CATALOGO_FILMES = {
     }
 };
 
-
+// VARIÁVEIS DE ESTADO (MEMÓRIA DA APLICAÇÃO)
 let filmeSelecionado = "avatar";
 let horarioSelecionado = null;
 let assentosSelecionados = [];
 
-
+// ASSENTOS OCUPADOS SEPARADOS POR FILME E HORÁRIO
 const assentosOcupados = {
     avatar: {
         "16:00": ["A3", "A4", "C5"],
@@ -44,22 +44,27 @@ const assentosOcupados = {
     }
 };
 
-
+// ELEMENTOS DO DOM
 const telas = document.querySelectorAll(".tela-etapa");
 const botoesEscolher = document.querySelectorAll(".btn-escolher");
 const botoesVoltar = document.querySelectorAll(".btn-voltar");
 const botoesHorario = document.querySelectorAll(".btn-horario");
 const btnConfirmarSessao = document.getElementById("btn-confirmar-sessao");
 const lugares = document.querySelectorAll(".lugar");
+const btnLimparSelecao = document.getElementById("btn-limpar-selecao");
 const btnConfirmarSelecao = document.getElementById("btn-confirmar-selecao");
 const btnFinalizarReserva = document.getElementById("btn-finalizar-reserva");
 const btnInicio = document.getElementById("btn-inicio");
 
-
+// ELEMENTOS DE EXIBIÇÃO (TELAS 2, 3, 4 E 5)
 const detalheImg = document.getElementById("detalhe-img");
 const detalheTitulo = document.getElementById("detalhe-titulo");
 const detalheInfo = document.getElementById("detalhe-info");
 const detalheDescricao = document.getElementById("detalhe-descricao");
+
+const salaFilmeHorario = document.getElementById("sala-filme-horario");
+const salaAssentosLista = document.getElementById("sala-assentos-lista");
+const salaSubtotal = document.getElementById("sala-subtotal");
 
 const resumoFilme = document.getElementById("resumo-filme");
 const resumoHorario = document.getElementById("resumo-horario");
@@ -67,47 +72,14 @@ const resumoAssentos = document.getElementById("resumo-assentos");
 const resumoQuantidade = document.getElementById("resumo-quantidade");
 const resumoTotal = document.getElementById("resumo-total");
 
+const finalCodigo = document.getElementById("final-codigo");
 const finalFilme = document.getElementById("final-filme");
 const finalHorario = document.getElementById("final-horario");
 const finalAssentos = document.getElementById("final-assentos");
 const finalPagamento = document.getElementById("final-pagamento");
 const finalTotal = document.getElementById("final-total");
 
-
-const painelAoVivo = document.createElement("div");
-painelAoVivo.style.marginTop = "20px";
-painelAoVivo.style.padding = "12px 16px";
-painelAoVivo.style.backgroundColor = "#f4f7fb";
-painelAoVivo.style.border = "1px solid #d4dfed";
-painelAoVivo.style.borderRadius = "6px";
-painelAoVivo.style.display = "flex";
-painelAoVivo.style.justifyContent = "space-between";
-painelAoVivo.style.alignItems = "center";
-painelAoVivo.style.flexWrap = "wrap";
-painelAoVivo.style.gap = "10px";
-
-const textoAoVivo = document.createElement("span");
-textoAoVivo.style.fontSize = "14px";
-textoAoVivo.style.color = "#0f1c30";
-
-const btnLimparSelecao = document.createElement("button");
-btnLimparSelecao.type = "button";
-btnLimparSelecao.textContent = "Limpar seleção";
-btnLimparSelecao.style.backgroundColor = "#c0392b";
-btnLimparSelecao.style.color = "white";
-btnLimparSelecao.style.padding = "6px 12px";
-btnLimparSelecao.style.fontSize = "13px";
-btnLimparSelecao.style.display = "none";
-
-painelAoVivo.appendChild(textoAoVivo);
-painelAoVivo.appendChild(btnLimparSelecao);
-
-const legendaElemento = document.querySelector(".legenda");
-if (legendaElemento) {
-    legendaElemento.parentNode.insertBefore(painelAoVivo, legendaElemento);
-}
-
-
+// FORMATA VALOR EM REAIS (R$)
 function formatarMoeda(valor) {
     return valor.toLocaleString("pt-BR", {
         style: "currency",
@@ -115,28 +87,25 @@ function formatarMoeda(valor) {
     });
 }
 
-
+// ORDENA ASSENTOS ALFABETICAMENTE (EX: A1, A2, B5)
 function ordenarAssentos(lista) {
     return [...lista].sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));
 }
 
-
+// ATUALIZA O PAINEL AO VIVO DA TELA 3
 function atualizarPainelSala() {
     const ordenados = ordenarAssentos(assentosSelecionados);
     const qtd = ordenados.length;
     const subtotal = qtd * PRECO_UNITARIO;
     const nomeFilme = CATALOGO_FILMES[filmeSelecionado].titulo;
 
-    if (qtd === 0) {
-        textoAoVivo.innerHTML = `<strong>${nomeFilme} (${horarioSelecionado || ""})</strong> — Nenhuma poltrona selecionada`;
-        btnLimparSelecao.style.display = "none";
-    } else {
-        textoAoVivo.innerHTML = `<strong>${nomeFilme} (${horarioSelecionado})</strong> | Selecionadas: <strong>${ordenados.join(", ")}</strong> (${qtd}x) | Subtotal: <strong>${formatarMoeda(subtotal)}</strong>`;
-        btnLimparSelecao.style.display = "inline-block";
-    }
+    salaFilmeHorario.textContent = `${nomeFilme} (${horarioSelecionado || ""})`;
+    salaAssentosLista.textContent = qtd > 0 ? ordenados.join(", ") : "Nenhuma";
+    salaSubtotal.textContent = formatarMoeda(subtotal);
+    btnLimparSelecao.style.display = qtd > 0 ? "inline-block" : "none";
 }
 
-
+// CONTROLA QUAL TELA (<section>) FICA VISÍVEL
 function irParaTela(numeroTela) {
     telas.forEach((tela) => {
         tela.style.display = "none";
@@ -149,6 +118,7 @@ function irParaTela(numeroTela) {
     }
 }
 
+// CARREGA INFORMAÇÕES DO FILME NA TELA 2
 function selecionarFilme(idFilme) {
     const filme = CATALOGO_FILMES[idFilme];
     if (!filme) return;
@@ -167,7 +137,7 @@ function selecionarFilme(idFilme) {
     irParaTela(2);
 }
 
-
+// CARREGA O MAPA DA SALA PARA O FILME E HORÁRIO ESCOLHIDOS
 function carregarMapaSala() {
     assentosSelecionados = [];
 
@@ -188,7 +158,7 @@ function carregarMapaSala() {
     atualizarPainelSala();
 }
 
-
+// ALTERNA POLTRONA ENTRE LIVRE E SELECIONADA (RF02 / RF03)
 function alternarPoltrona(elementoPoltrona) {
     if (elementoPoltrona.classList.contains("ocupada")) {
         return;
@@ -209,7 +179,7 @@ function alternarPoltrona(elementoPoltrona) {
     atualizarPainelSala();
 }
 
-
+// ATUALIZA OS DADOS DO RESUMO NA TELA 4 (RF05)
 function calcularResumoPagamento() {
     const ordenados = ordenarAssentos(assentosSelecionados);
     const quantidade = ordenados.length;
@@ -223,7 +193,7 @@ function calcularResumoPagamento() {
     resumoTotal.textContent = formatarMoeda(total);
 }
 
-
+// FINALIZA A COMPRA E GERA CÓDIGO DO INGRESSO (RF06)
 function finalizarCompra() {
     const ordenados = ordenarAssentos(assentosSelecionados);
     const quantidade = ordenados.length;
@@ -246,7 +216,8 @@ function finalizarCompra() {
         }
     });
 
-    finalFilme.textContent = `${nomeFilme} (${codigoReserva})`;
+    finalCodigo.textContent = codigoReserva;
+    finalFilme.textContent = nomeFilme;
     finalHorario.textContent = horarioSelecionado;
     finalAssentos.textContent = ordenados.join(", ");
     finalPagamento.textContent = formaPagamento;
@@ -255,7 +226,7 @@ function finalizarCompra() {
     irParaTela(5);
 }
 
-
+// EVENTO: LIMPAR SELEÇÃO NA TELA 3 (RF07)
 btnLimparSelecao.addEventListener("click", () => {
     assentosSelecionados = [];
     lugares.forEach((lugar) => {
@@ -267,14 +238,14 @@ btnLimparSelecao.addEventListener("click", () => {
     atualizarPainelSala();
 });
 
-
+// EVENTOS: TELA 1 -> TELA 2
 botoesEscolher.forEach((botao) => {
     botao.addEventListener("click", () => {
         selecionarFilme(botao.dataset.filme);
     });
 });
 
-
+// EVENTOS: ESCOLHA DE HORÁRIO NA TELA 2
 botoesHorario.forEach((botao) => {
     botao.addEventListener("click", () => {
         botoesHorario.forEach((btn) => btn.classList.remove("ativo"));
@@ -283,7 +254,7 @@ botoesHorario.forEach((botao) => {
     });
 });
 
-
+// EVENTO: CONFIRMAR SESSÃO (TELA 2 -> TELA 3)
 btnConfirmarSessao.addEventListener("click", () => {
     if (!horarioSelecionado) {
         alert("Selecione um horário antes de confirmar a sessão.");
@@ -294,14 +265,14 @@ btnConfirmarSessao.addEventListener("click", () => {
     irParaTela(3);
 });
 
-
+// EVENTOS: CLIQUE NAS POLTRONAS (TELA 3)
 lugares.forEach((lugar) => {
     lugar.addEventListener("click", () => {
         alternarPoltrona(lugar);
     });
 });
 
-
+// EVENTO: CONFIRMAR SELEÇÃO (TELA 3 -> TELA 4)
 btnConfirmarSelecao.addEventListener("click", () => {
     if (assentosSelecionados.length === 0) {
         alert("Selecione pelo menos uma poltrona livre para continuar.");
@@ -311,18 +282,20 @@ btnConfirmarSelecao.addEventListener("click", () => {
     calcularResumoPagamento();
     irParaTela(4);
 });
+
+// EVENTO: FINALIZAR RESERVA (TELA 4 -> TELA 5)
 btnFinalizarReserva.addEventListener("click", () => {
     finalizarCompra();
 });
 
-
+// EVENTO: VOLTAR PARA A TELA INICIAL (TELA 5 -> TELA 1)
 btnInicio.addEventListener("click", () => {
     horarioSelecionado = null;
     assentosSelecionados = [];
     irParaTela(1);
 });
 
-
+// EVENTOS: BOTÕES VOLTAR (RF07)
 botoesVoltar.forEach((botao) => {
     botao.addEventListener("click", () => {
         const destino = Number(botao.dataset.destino);
@@ -335,5 +308,5 @@ botoesVoltar.forEach((botao) => {
     });
 });
 
-
+// INICIALIZA NA TELA 1
 irParaTela(1);
